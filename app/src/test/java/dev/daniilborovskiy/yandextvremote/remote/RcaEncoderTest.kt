@@ -23,8 +23,8 @@ class RcaEncoderTest {
         val bits = decodeBits(pattern)
 
         // 0x0F << 8 | 0x2A = 0xF2A; inverse 12-bit = 0x0D5.
-        assertEquals(0x0F2A, bits.take(12).fold(0) { acc, bit -> (acc shl 1) or bit })
-        assertEquals(0x0D5, bits.drop(12).fold(0) { acc, bit -> (acc shl 1) or bit })
+        assertEquals(0x0F2A, bits.take(12).fold(0) { acc, bit -> (acc shl 1) + bit })
+        assertEquals(0x0D5, bits.drop(12).fold(0) { acc, bit -> (acc shl 1) + bit })
     }
 
     @Test
