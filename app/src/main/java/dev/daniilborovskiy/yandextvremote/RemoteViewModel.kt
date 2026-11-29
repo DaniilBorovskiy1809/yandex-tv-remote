@@ -84,13 +84,16 @@ class RemoteViewModel(application: Application) : AndroidViewModel(application) 
             }
 
             RemoteMode.INFRARED -> {
-                val command = key.ir
+                val useRca = key.rca != null
+                val command = key.rca ?: key.ir
                 if (command == null) {
                     lastMessage = getApplication<Application>().getString(R.string.msg_ir_unsupported_key)
                     return
                 }
                 viewModelScope.launch {
-                    val sent = withContext(Dispatchers.IO) { ir.send(command) }
+                    val sent = withContext(Dispatchers.IO) {
+                        if (useRca) ir.sendRca(command) else ir.send(command)
+                    }
                     if (!sent) {
                         lastMessage = getApplication<Application>().getString(R.string.msg_ir_send_failed)
                     }

@@ -4,16 +4,14 @@ import android.content.Context
 import android.hardware.ConsumerIrManager
 
 /**
- * Sends NEC IR frames using the phone's built-in IR blaster.
+ * Sends RCA and NEC IR frames using the phone's built-in IR blaster.
  *
- * The Yandex monet firmware has two IR tables enabled in remote.sum:
- *   - RCA tables (active, custom_code = 0x0f)
- *   - NEC tables (fallback, custom_code = 0xdf20)
- *
- * The RCA frame format is not publicly documented, but the NEC table is
- * included in the same active configuration. The NEC address below is derived
- * from the wake-up code 0xad52df20: 0xAD (~0x52) 0x52 (command) 0xDF 0x20
- * (address, LSB first).
+ * The Yandex `monet` firmware normally uses RCA (`rc_tag_str = rca`,
+ * `remote_rca_ircus1.tab`, `custom_code = 0x0f`). It also lists NEC tables
+ * (`remote_nec_ircus1.tab`, custom code `0xdf20` = address `0x20DF`) inside
+ * `remote.sum`; NEC is used as fallback when no RCA code exists. The target
+ * must have `ConsumerIrManager.hasIrEmitter() == true` and support the carrier
+ * frequency. `transmit` returns no delivery confirmation.
  */
 class IrRemoteController(context: Context) {
 
@@ -32,6 +30,18 @@ class IrRemoteController(context: Context) {
 
         return try {
             ir.transmit(NecEncoder.CARRIER_HZ, NecEncoder.encode(command))
+            true
+        } catch (_: Exception) {
+            false
+        }
+    }
+
+    fun sendRca(command: Int): Boolean {
+        val ir = manager ?: return false
+        if (!isAvailable) return false
+
+        return try {
+            ir.transmit(RcaEncoder.CARRIER_HZ, RcaEncoder.encode(command))
             true
         } catch (_: Exception) {
             false

@@ -34,8 +34,10 @@ import dev.daniilborovskiy.yandextvremote.R
  * A command understood by the phone remote.
  *
  * HID commands use the standard USB HID Consumer Page / Keyboard Page so the
- * TV can decode them with its stock Generic.kl. IR commands are NEC command
- * bytes from /vendor/etc/remote_nec_ircus1.tab (custom code 0xdf20).
+ * TV can decode them with its stock Generic.kl. IR has `rca` commands from
+ * `remote_rca_ircus1.tab` (custom code `0x0f`) for RCA `monet`, plus `ir`
+ * NEC commands from `remote_nec_ircus1.tab` (custom code `0xdf20`, address
+ * `0x20DF`) as fallback.
  */
 enum class RemoteKey(
     @StringRes val labelRes: Int,
@@ -43,6 +45,7 @@ enum class RemoteKey(
     val text: String? = null,
     val hid: HidCommand? = null,
     val ir: Int? = null,
+    val rca: Int? = null,
     val repeatable: Boolean = false,
     val tone: KeyTone = KeyTone.Normal,
 ) {
@@ -52,6 +55,7 @@ enum class RemoteKey(
         hid = HidCommand.Consumer(0x30),
         ir = 0x52,
         tone = KeyTone.Danger,
+        rca = 0x2A,
     ),
     TV(
         labelRes = R.string.key_tv,
@@ -63,6 +67,7 @@ enum class RemoteKey(
         icon = Icons.Rounded.Settings,
         hid = HidCommand.Consumer(0x40),
         ir = 0x0d,
+        rca = 0xEC,
     ),
     VOICE(
         labelRes = R.string.key_voice,
@@ -76,6 +81,7 @@ enum class RemoteKey(
         icon = Icons.Rounded.KeyboardArrowUp,
         hid = HidCommand.Consumer(0x42),
         ir = 0x47,
+        rca = 0x59,
         repeatable = true,
     ),
     DPAD_DOWN(
@@ -83,6 +89,7 @@ enum class RemoteKey(
         icon = Icons.Rounded.KeyboardArrowDown,
         hid = HidCommand.Consumer(0x43),
         ir = 0x4d,
+        rca = 0x58,
         repeatable = true,
     ),
     DPAD_LEFT(
@@ -90,6 +97,7 @@ enum class RemoteKey(
         icon = Icons.Rounded.KeyboardArrowLeft,
         hid = HidCommand.Consumer(0x44),
         ir = 0x49,
+        rca = 0x56,
         repeatable = true,
     ),
     DPAD_RIGHT(
@@ -97,6 +105,7 @@ enum class RemoteKey(
         icon = Icons.Rounded.KeyboardArrowRight,
         hid = HidCommand.Consumer(0x45),
         ir = 0x4b,
+        rca = 0x57,
         repeatable = true,
     ),
     OK(
@@ -105,6 +114,7 @@ enum class RemoteKey(
         hid = HidCommand.Consumer(0x41),
         ir = 0x4a,
         tone = KeyTone.Accent,
+        rca = 0xF4,
     ),
 
     BACK(
@@ -112,18 +122,21 @@ enum class RemoteKey(
         icon = Icons.Rounded.ArrowBack,
         hid = HidCommand.Consumer(0x224),
         ir = 0x40,
+        rca = 0x06,
     ),
     HOME(
         labelRes = R.string.key_home,
         icon = Icons.Rounded.Home,
         hid = HidCommand.Consumer(0x223),
         ir = 0x48,
+        rca = 0x08,
     ),
     MENU(
         labelRes = R.string.key_menu,
         icon = Icons.Rounded.Menu,
         hid = HidCommand.Consumer(0x40),
         ir = 0x0d,
+        rca = 0xEC,
     ),
 
     VOLUME_UP(
@@ -131,6 +144,7 @@ enum class RemoteKey(
         icon = Icons.Rounded.VolumeUp,
         hid = HidCommand.Consumer(0xe9),
         ir = 0x03,
+        rca = 0x2F,
         repeatable = true,
     ),
     VOLUME_DOWN(
@@ -138,6 +152,7 @@ enum class RemoteKey(
         icon = Icons.Rounded.VolumeDown,
         hid = HidCommand.Consumer(0xea),
         ir = 0x41,
+        rca = 0x2E,
         repeatable = true,
     ),
     MUTE(
@@ -145,12 +160,14 @@ enum class RemoteKey(
         icon = Icons.Rounded.VolumeOff,
         hid = HidCommand.Consumer(0xe2),
         ir = 0x53,
+        rca = 0xA3,
     ),
     CHANNEL_UP(
         labelRes = R.string.key_channel_up,
         icon = Icons.Rounded.Add,
         hid = HidCommand.Consumer(0x9c),
         ir = 0x02,
+        rca = 0x2D,
         repeatable = true,
     ),
     CHANNEL_DOWN(
@@ -158,6 +175,7 @@ enum class RemoteKey(
         icon = Icons.Rounded.Remove,
         hid = HidCommand.Consumer(0x9d),
         ir = 0x09,
+        rca = 0x2C,
         repeatable = true,
     ),
 
@@ -217,60 +235,70 @@ enum class RemoteKey(
         text = "0",
         hid = HidCommand.Keyboard(0x27),
         ir = 0x1b,
+        rca = 0x30,
     ),
     DIGIT_1(
         labelRes = R.string.key_digit_1,
         text = "1",
         hid = HidCommand.Keyboard(0x1e),
         ir = 0x00,
+        rca = 0x31,
     ),
     DIGIT_2(
         labelRes = R.string.key_digit_2,
         text = "2",
         hid = HidCommand.Keyboard(0x1f),
         ir = 0x10,
+        rca = 0x32,
     ),
     DIGIT_3(
         labelRes = R.string.key_digit_3,
         text = "3",
         hid = HidCommand.Keyboard(0x20),
         ir = 0x11,
+        rca = 0x33,
     ),
     DIGIT_4(
         labelRes = R.string.key_digit_4,
         text = "4",
         hid = HidCommand.Keyboard(0x21),
         ir = 0x13,
+        rca = 0x34,
     ),
     DIGIT_5(
         labelRes = R.string.key_digit_5,
         text = "5",
         hid = HidCommand.Keyboard(0x22),
         ir = 0x14,
+        rca = 0x35,
     ),
     DIGIT_6(
         labelRes = R.string.key_digit_6,
         text = "6",
         hid = HidCommand.Keyboard(0x23),
         ir = 0x15,
+        rca = 0x36,
     ),
     DIGIT_7(
         labelRes = R.string.key_digit_7,
         text = "7",
         hid = HidCommand.Keyboard(0x24),
         ir = 0x17,
+        rca = 0x37,
     ),
     DIGIT_8(
         labelRes = R.string.key_digit_8,
         text = "8",
         hid = HidCommand.Keyboard(0x25),
         ir = 0x18,
+        rca = 0x38,
     ),
     DIGIT_9(
         labelRes = R.string.key_digit_9,
         text = "9",
         hid = HidCommand.Keyboard(0x26),
         ir = 0x19,
+        rca = 0x39,
     ),
 }
 

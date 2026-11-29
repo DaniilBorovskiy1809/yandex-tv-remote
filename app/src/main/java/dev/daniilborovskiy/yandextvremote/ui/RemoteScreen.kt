@@ -109,6 +109,7 @@ fun RemoteScreen(
     ) {
         Scaffold(
             containerColor = Color.Transparent,
+            contentColor = MaterialTheme.colorScheme.onSurface,
             snackbarHost = { SnackbarHost(snackbarHostState) },
         ) { innerPadding ->
             LazyColumn(
@@ -167,6 +168,7 @@ private fun ScreenHeader() {
             text = stringResource(R.string.app_name),
             style = MaterialTheme.typography.headlineMedium,
             fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.onSurface,
         )
         Text(
             text = stringResource(R.string.app_subtitle),
@@ -515,7 +517,7 @@ private fun RemotePad(
 ) {
     val isIr = mode == RemoteMode.INFRARED
 
-    fun enabled(key: RemoteKey): Boolean = !isIr || key.ir != null
+    fun enabled(key: RemoteKey): Boolean = !isIr || key.ir != null || key.rca != null
 
     Card(
         shape = MaterialTheme.shapes.large,

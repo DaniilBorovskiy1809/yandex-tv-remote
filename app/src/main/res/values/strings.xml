@@ -7,7 +7,7 @@
     <string name="mode_bluetooth">Bluetooth</string>
     <string name="mode_ir">ИК-пульт</string>
     <string name="mode_bluetooth_description">Телефон работает как Bluetooth HID-клавиатура. Телевизор видит его как обычный пульт.</string>
-    <string name="mode_ir_description">Телефон отправляет ИК-команды NEC. Нужен встроенный ИК-передатчик.</string>
+    <string name="mode_ir_description">Телефон отправляет ИК-команды RCA для Яндекс ТВ; NEC используется как fallback. Нужен встроенный ИК-передатчик.</string>
     <string name="mode_ir_unavailable">ИК-передатчик не найден на этом телефоне.</string>
     <string name="mode_ir_limited">В ИК-режиме доступны только базовые кнопки: питание, громкость, каналы, навигация и цифры.</string>
 
@@ -47,7 +47,7 @@
 
     <string name="remote_title">Пульт</string>
     <string name="remote_subtitle_hid">Bluetooth HID • все кнопки</string>
-    <string name="remote_subtitle_ir">ИК NEC • только базовые кнопки</string>
+    <string name="remote_subtitle_ir">ИК RCA/NEC • только базовые кнопки</string>
     <string name="section_navigation">Навигация</string>
     <string name="section_media">Медиа</string>
     <string name="section_digits">Цифры</string>
